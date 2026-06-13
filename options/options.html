@@ -1,0 +1,38 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <style>
+    body { font: 14px/1.6 system-ui, sans-serif; max-width: 560px; margin: 40px auto; padding: 0 20px; color: #1f1e1c; }
+    h1 { font-size: 18px; }
+    label { display: block; font-weight: 600; margin: 18px 0 6px; }
+    input[type=password], input[type=text] { width: 100%; padding: 8px; border: 1px solid #ccc; border-radius: 6px; font: inherit; }
+    .hint { color: #6b6a64; font-size: 13px; margin-top: 6px; }
+    button { margin-top: 18px; padding: 8px 14px; border: 0; border-radius: 6px; background: #1d6e56; color: #fff; font: inherit; cursor: pointer; }
+    .ok { color: #1d6e56; margin-left: 10px; }
+    code { background: #f1efe8; padding: 1px 4px; border-radius: 4px; }
+  </style>
+</head>
+<body>
+  <h1>Meet transcriber — options</h1>
+
+  <label for="key">Anthropic API key (optional)</label>
+  <input id="key" type="password" placeholder="sk-ant-..." />
+  <div class="hint">
+    Only needed for the <strong>Summarize</strong> button. Stored locally in this
+    browser via <code>chrome.storage.local</code>; it is sent only to
+    <code>api.anthropic.com</code>. Leave blank to skip summaries and just keep transcripts.
+  </div>
+
+  <button id="save">Save</button><span id="ok" class="ok"></span>
+
+  <div class="hint" style="margin-top:28px">
+    <strong>Where files go:</strong> transcripts are saved to your browser's
+    Downloads folder under <code>meet-transcripts/</code>. To share with your team,
+    set Chrome's download location to a Google Drive–synced folder, or sync that
+    subfolder. See the README.
+  </div>
+
+  <script src="options.js"></script>
+</body>
+</html>

@@ -1,0 +1,68 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <style>
+    :root {
+      --bg: #ffffff; --surface: #f6f5f2; --line: #e6e3dc;
+      --ink: #1f1e1c; --muted: #6b6a64; --accent: #1d6e56; --rec: #c0392b;
+    }
+    * { box-sizing: border-box; }
+    body {
+      width: 340px; margin: 0; font: 13px/1.5 system-ui, -apple-system, sans-serif;
+      color: var(--ink); background: var(--bg);
+    }
+    header {
+      padding: 14px 16px; border-bottom: 1px solid var(--line);
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    h1 { font-size: 14px; font-weight: 600; margin: 0; }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--muted); display: inline-block; }
+    .dot.on { background: var(--rec); }
+    .status {
+      padding: 14px 16px; background: var(--surface); border-bottom: 1px solid var(--line);
+    }
+    .status .big { font-size: 14px; font-weight: 600; margin-bottom: 2px; }
+    .status .sub { color: var(--muted); }
+    .warn { color: #9a3b12; }
+    section { padding: 12px 16px; }
+    .label { font-size: 11px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); margin-bottom: 8px; }
+    .item { padding: 8px 0; border-bottom: 1px solid var(--line); }
+    .item:last-child { border-bottom: 0; }
+    .item .name { font-weight: 600; }
+    .item .meta { color: var(--muted); font-size: 12px; }
+    .actions { display: flex; gap: 6px; margin-top: 6px; }
+    button {
+      font: inherit; border: 1px solid var(--line); background: #fff; color: var(--ink);
+      border-radius: 6px; padding: 4px 8px; cursor: pointer;
+    }
+    button:hover { border-color: #cfccc4; }
+    button.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .empty { color: var(--muted); padding: 8px 0; }
+    a { color: var(--accent); }
+    .foot { padding: 10px 16px; border-top: 1px solid var(--line); color: var(--muted); font-size: 12px; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Meet transcriber</h1>
+    <span><span id="dot" class="dot"></span></span>
+  </header>
+
+  <div class="status">
+    <div class="big" id="statusBig">Not in a call</div>
+    <div class="sub" id="statusSub">Open a Google Meet tab to start capturing.</div>
+  </div>
+
+  <section>
+    <div class="label">Recent meetings</div>
+    <div id="list"><div class="empty">No meetings recorded yet.</div></div>
+  </section>
+
+  <div class="foot">
+    Captures Meet captions only — captions must be on. <a href="#" id="opts">Options</a>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
